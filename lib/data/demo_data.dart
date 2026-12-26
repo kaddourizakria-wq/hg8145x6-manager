@@ -1,0 +1,182 @@
+import '../models/router_models.dart';
+
+class DemoData {
+  const DemoData._();
+
+  static const RouterStatusInfo status = RouterStatusInfo(
+    model: 'OptiXstar HG8145X6',
+    serialNumber: '48575443A9F12C8E',
+    softwareVersion: 'V5R022C10S120',
+    hardwareVersion: '1D7A.A',
+    uptime: '14 يوم، 06 ساعة، 42 دقيقة',
+    downloadMbps: 294.6,
+    uploadMbps: 61.8,
+    wanIp: '105.102.48.191',
+    rxPowerDbm: -18.4,
+    txPowerDbm: 2.3,
+    temperatureC: 43.2,
+    voltageV: 3.31,
+    cpuPercent: 21,
+    memoryPercent: 48,
+    isDemo: true,
+  );
+
+  static const List<ConnectedDevice> devices = [
+    ConnectedDevice(
+      id: 'd1',
+      name: 'Redmi Note 13 Pro',
+      ip: '192.168.100.12',
+      mac: 'A4:5E:60:1B:92:10',
+      connection: DeviceConnectionType.wifi5,
+      signalDbm: -49,
+      linkSpeedMbps: 1201,
+      uptime: '05س 14د',
+      isOnline: true,
+      category: 'phone',
+    ),
+    ConnectedDevice(
+      id: 'd2',
+      name: 'Samsung Smart TV 4K',
+      ip: '192.168.100.18',
+      mac: '7C:64:56:88:3A:C2',
+      connection: DeviceConnectionType.lan,
+      signalDbm: 0,
+      linkSpeedMbps: 1000,
+      uptime: '11س 02د',
+      isOnline: true,
+      category: 'tv',
+    ),
+    ConnectedDevice(
+      id: 'd3',
+      name: 'HP Pavilion Laptop',
+      ip: '192.168.100.24',
+      mac: 'DC:85:DE:44:7F:09',
+      connection: DeviceConnectionType.wifi5,
+      signalDbm: -56,
+      linkSpeedMbps: 866,
+      uptime: '02س 48د',
+      isOnline: true,
+      category: 'laptop',
+    ),
+    ConnectedDevice(
+      id: 'd4',
+      name: 'Galaxy Tab A9 (الأطفال)',
+      ip: '192.168.100.31',
+      mac: '38:2D:E8:71:0C:54',
+      connection: DeviceConnectionType.wifi24,
+      signalDbm: -63,
+      linkSpeedMbps: 144,
+      uptime: '01س 19د',
+      isOnline: true,
+      category: 'tablet',
+      dailyLimitHours: 3,
+    ),
+    ConnectedDevice(
+      id: 'd5',
+      name: 'PlayStation 5',
+      ip: '192.168.100.40',
+      mac: 'F8:46:1C:9D:12:AF',
+      connection: DeviceConnectionType.lan,
+      signalDbm: 0,
+      linkSpeedMbps: 1000,
+      uptime: '00س 53د',
+      isOnline: true,
+      category: 'console',
+    ),
+    ConnectedDevice(
+      id: 'd6',
+      name: 'كاميرا المدخل IP',
+      ip: '192.168.100.52',
+      mac: 'EC:71:DB:23:6E:88',
+      connection: DeviceConnectionType.wifi24,
+      signalDbm: -71,
+      linkSpeedMbps: 72,
+      uptime: '03ي 08س',
+      isOnline: true,
+      category: 'iot',
+    ),
+  ];
+
+  static const WifiBandConfig wifi24 = WifiBandConfig(
+    bandLabel: '2.4 GHz (Wi-Fi 6)',
+    is5Ghz: false,
+    enabled: true,
+    ssid: 'IdoomFibre_Home',
+    password: 'DzFibre@2026',
+    hidden: false,
+    securityMode: 'WPA2/WPA3-PSK',
+    channel: 'تلقائي (6)',
+    bandwidth: '20/40 MHz',
+    wifi6Enabled: true,
+  );
+
+  static const WifiBandConfig wifi5 = WifiBandConfig(
+    bandLabel: '5 GHz (Wi-Fi 6)',
+    is5Ghz: true,
+    enabled: true,
+    ssid: 'IdoomFibre_Home_5G',
+    password: 'DzFibre@2026',
+    hidden: false,
+    securityMode: 'WPA2/WPA3-PSK',
+    channel: 'تلقائي (36)',
+    bandwidth: '80/160 MHz',
+    wifi6Enabled: true,
+  );
+
+  static const List<ScheduleRule> schedules = [
+    ScheduleRule(
+      id: 's1',
+      title: 'وقت النوم — الأطفال',
+      targetName: 'Galaxy Tab A9 (الأطفال)',
+      startTime: '22:00',
+      endTime: '07:00',
+      daysAr: 'الأحد – الخميس',
+      enabled: true,
+      isParental: true,
+    ),
+    ScheduleRule(
+      id: 's2',
+      title: 'وقت الدراسة',
+      targetName: 'PlayStation 5',
+      startTime: '17:00',
+      endTime: '20:00',
+      daysAr: 'الأحد – الخميس',
+      enabled: true,
+      isParental: true,
+    ),
+    ScheduleRule(
+      id: 's3',
+      title: 'إيقاف واي فاي 5GHz ليلاً',
+      targetName: 'شبكة IdoomFibre_Home_5G',
+      startTime: '02:00',
+      endTime: '06:30',
+      daysAr: 'كل يوم',
+      enabled: false,
+      isParental: false,
+    ),
+  ];
+
+  static const List<DiagnosticPingResult> pings = [
+    DiagnosticPingResult(
+      target: '192.168.100.1 (الراوتر)',
+      avgMs: 2,
+      packetLossPercent: 0,
+      statusAr: 'ممتاز',
+      timestamp: 'الآن',
+    ),
+    DiagnosticPingResult(
+      target: '1.1.1.1 (Cloudflare DNS)',
+      avgMs: 24,
+      packetLossPercent: 0,
+      statusAr: 'ممتاز',
+      timestamp: 'قبل دقيقة',
+    ),
+    DiagnosticPingResult(
+      target: '8.8.8.8 (Google DNS)',
+      avgMs: 31,
+      packetLossPercent: 0,
+      statusAr: 'جيد جداً',
+      timestamp: 'قبل دقيقتين',
+    ),
+  ];
+}
